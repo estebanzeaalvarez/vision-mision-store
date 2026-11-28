@@ -1,0 +1,30 @@
+﻿====================================================================
+VISIÓN MISIÓN STORE - GUÍA RÁPIDA DE OPERACIÓN Y AUDITORÍA
+====================================================================
+
+1. LEVANTAR SERVIDOR HTTP LOCAL (para ver index.html y JSON sin CORS)
+   cd C:\Users\elzer\OneDrive\Escritorio\vision-mision-store
+   py -m http.server 8000
+   Abrir en navegador: http://localhost:8000
+
+2. EJECUTAR AGENTE DROPI (filtrar candidatos y generar catálogo)
+   py agente_dropi.py --importar
+
+3. REVISAR ARCHIVOS CLAVE DEL PROYECTO
+   - index.html             -> Vitrine frontend, rotación cada 3 días y Best Sellers
+   - agente_dropi.py        -> Filtro de viabilidad y análisis con Ollama/Llama3
+   - candidatos_dropi.json  -> Lote de productos candidatos a importar
+   - productos_dropi.json   -> Productos aprobados/importados
+   - catalogo_analizado.json-> Salida estructurada consumida por index.html
+   - reporte_dropi.txt      -> Reporte legible del análisis
+
+4. SINCRONIZAR CAMBIOS CON GITHUB
+   git status
+   git add .
+   git commit -m "chore: actualizar tienda y contexto"
+   git push origin main
+
+5. AUDITORÍA RÁPIDA DE CONTEXTO
+   Ejecutar: py generar_contexto.py
+   Se genera: CONTEXTO_PROYECTO.md (ideal para revisar o compartir el estado actual)
+====================================================================
