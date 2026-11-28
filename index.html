@@ -236,15 +236,43 @@
                 </h2>
             </div>
             <p class="text-slate-500 text-sm max-w-md">
-                Artículos de alta rotación listos para despacho inmediato desde nuestras bodegas aliadas.
+                Rotación automática cada 3 días con artículos listos para despacho contraentrega en Colombia.
             </p>
         </div>
 
-        <!-- Grid de 4 Productos -->
+        <!-- Grid de Productos en Rotación -->
         <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Los productos se renderizan dinámicamente con JS para facilitar futura integración con API/Dropi -->
         </div>
+
+        <!-- Cortina / Fila de Best Sellers con Permanencia -->
+        <div class="mt-14 pt-10 border-t border-slate-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                    <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Alta Permanencia</span>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-0.5">
+                        Best Sellers en Movimiento
+                    </h3>
+                </div>
+                <span id="rotation-cycle-badge" class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full self-start sm:self-auto">
+                    Ciclo activo de 3 días
+                </span>
+            </div>
+
+            <div class="relative overflow-hidden rounded-3xl bg-slate-50/80 border border-slate-200/70 p-4">
+                <div id="bestsellers-track" class="flex gap-5 w-max animate-[marquee_28s_linear_infinite] hover:[animation-play-state:paused]">
+                    <!-- Best Sellers renderizados dinámicamente -->
+                </div>
+            </div>
+        </div>
     </section>
+
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
 
     <!-- Banner de Garantía y Ecosistema -->
     <section class="pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -466,8 +494,8 @@
 
     <!-- Lógica de la Tienda (Estructurada para futura conexión API / Dropi Webhook) -->
     <script>
-        // Catálogo Base de Productos Estrella (Hogar & Organización)
-        const products = [
+        // Catálogo Base de Respaldo (Hogar & Organización)
+        let products = [
             {
                 id: 'VM-001',
                 name: 'Dispensador Giratorio de Granos 6 en 1',
@@ -526,6 +554,96 @@
             }).format(value);
         };
 
+        // Extraer título persuasivo y viñetas desde analisis_markdown
+        function parseAnalisisMarkdown(mdText = '', fallbackName = '') {
+            const lines = mdText.split('\n').map(l => l.trim()).filter(Boolean);
+            let title = fallbackName;
+            const features = [];
+
+            for (const line of lines) {
+                const titleMatch = line.match(/t[íi]tulo persuasivo\*\*:\s*"?(.+?)"?$/i);
+                if (titleMatch && titleMatch[1]) {
+                    title = titleMatch[1].replace(/^["*]+|["*]+$/g, '').trim();
+                }
+                const bulletMatch = line.match(/^(?:[-*]|\d+\.)\s+\*\*(.+?)\*\*:\s*(.+)$/);
+                if (bulletMatch) {
+                    features.push(`${bulletMatch[1].trim()}: ${bulletMatch[2].trim()}`);
+                }
+            }
+
+            return {
+                title,
+                description: features[0] || `Producto seleccionado para envío contraentrega en Colombia (${fallbackName}).`,
+                features: features.length > 0 ? features.slice(0, 3) : [
+                    'Pago contraentrega en Colombia',
+                    'Evaluado por agente local Visión Misión',
+                    'Garantía y soporte directo'
+                ]
+            };
+        }
+
+        // Seleccionar fotografía real según el producto o categoría
+        function resolveProductImage(rawName = '', category = '', fallbackName = '') {
+            const texto = `${rawName} ${category}`.toLowerCase();
+            const photoPool = [
+                'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80',
+                'https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=700&q=80'
+            ];
+
+            if (texto.includes('lámpara') || texto.includes('lampara') || texto.includes('luz') || texto.includes('led')) {
+                return photoPool[0];
+            }
+            if (texto.includes('jabón') || texto.includes('jabon') || texto.includes('dispensador') || texto.includes('baño')) {
+                return photoPool[1];
+            }
+            if (texto.includes('bolsa') || texto.includes('clóset') || texto.includes('closet') || texto.includes('ropa') || texto.includes('organizador')) {
+                return photoPool[2];
+            }
+
+            const hash = [...(fallbackName || texto)].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+            return photoPool[hash % photoPool.length];
+        }
+
+        // Adaptar ítems de catalogo_analizado.json al formato de la tienda
+        function mapAnalizadoToStoreProducts(items) {
+            return items.map((item, idx) => {
+                const parsed = parseAnalisisMarkdown(item.analisis_markdown, item.nombre);
+                const price = Number(item.precio_venta_cop) || 0;
+                const oldPrice = Math.round((price * 1.3) / 1000) * 1000;
+                const badge = item.badge_comercial || 'CONTRAENTREGA';
+                const id = String(item.id ?? `VM-AI-${idx + 1}`);
+
+                return {
+                    id,
+                    name: parsed.title,
+                    rawName: item.nombre,
+                    category: item.categoria || 'Hogar y Organización',
+                    price,
+                    oldPrice,
+                    badge,
+                    image: resolveProductImage(item.nombre, item.categoria, parsed.title),
+                    description: parsed.description,
+                    features: parsed.features
+                };
+            });
+        }
+
+        // Cargar catalogo_analizado.json si está disponible
+        async function loadAnalyzedCatalog() {
+            try {
+                const resp = await fetch(`./catalogo_analizado.json?t=${Date.now()}`, { cache: 'no-store' });
+                if (!resp.ok) return;
+                const data = await resp.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    products = mapAnalizadoToStoreProducts(data);
+                }
+            } catch (err) {
+                console.warn('Usando catálogo base local (para cargar catalogo_analizado.json sirve con un servidor HTTP local):', err);
+            }
+        }
+
         // Renderizar catálogo en pantalla
         function renderCatalog() {
             const grid = document.getElementById('products-grid');
@@ -534,7 +652,7 @@
                     <div>
                         <!-- Imagen -->
                         <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" onclick="openProductModal('${product.id}')">
-                            <img src="${product.image}" alt="${product.name}" 
+                            <img src="${product.image}" alt="${product.name}"
                                  onerror="this.src='https://placehold.co/600x450/F1F5F9/0F172A?text=${encodeURIComponent(product.name)}'"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <span class="absolute top-3 left-3 bg-brand-dark text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
@@ -582,10 +700,10 @@
 
         // Agregar al carrito
         function addToCart(productId, openDrawer = false) {
-            const product = products.find(p => p.id === productId);
+            const product = products.find(p => String(p.id) === String(productId));
             if (!product) return;
 
-            const existing = cart.find(item => item.id === productId);
+            const existing = cart.find(item => String(item.id) === String(productId));
             if (existing) {
                 existing.qty += 1;
             } else {
@@ -602,7 +720,7 @@
 
         // Cambiar cantidad en carrito
         function updateQty(productId, delta) {
-            const index = cart.findIndex(item => item.id === productId);
+            const index = cart.findIndex(item => String(item.id) === String(productId));
             if (index === -1) return;
 
             cart[index].qty += delta;
@@ -654,7 +772,7 @@
                         </div>
                     </div>
                 `).join('');
-                
+
                 formSection.classList.remove('hidden');
                 subtotalEl.textContent = formatCOP(totalPrice);
                 totalEl.textContent = formatCOP(totalPrice);
@@ -695,11 +813,10 @@
 
             console.log('Orden generada lista para ecosistema Dropi:', orderData);
 
-            // Mostrar confirmación visual
             const container = document.getElementById('cart-items-container');
             const formSection = document.getElementById('cod-form-section');
             formSection.classList.add('hidden');
-            
+
             container.innerHTML = `
                 <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-6 text-center space-y-3">
                     <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-md">
@@ -732,7 +849,7 @@
 
         // Vista Rápida de Producto
         function openProductModal(productId) {
-            const product = products.find(p => p.id === productId);
+            const product = products.find(p => String(p.id) === String(productId));
             if (!product) return;
 
             const modal = document.getElementById('product-modal');
@@ -755,7 +872,7 @@
                         </div>
                         <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">${product.name}</h3>
                         <p class="text-slate-600 text-sm mt-3 leading-relaxed">${product.description}</p>
-                        
+
                         <ul class="mt-4 space-y-2">
                             ${product.features.map(f => `
                                 <li class="flex items-center gap-2 text-xs font-medium text-slate-700">
@@ -832,9 +949,68 @@
             setTimeout(() => box.classList.add('hidden'), 3500);
         }
 
-        // Inicializar al cargar
-        window.addEventListener('DOMContentLoaded', () => {
+        function getThreeDayCycleInfo() {
+            const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+            const anchorMs = new Date('2026-11-01T00:00:00-05:00').getTime();
+            const elapsed = Math.max(0, Date.now() - anchorMs);
+            const cycleIndex = Math.floor(elapsed / THREE_DAYS_MS);
+            const msIntoCycle = elapsed % THREE_DAYS_MS;
+            const daysRemaining = Math.max(1, Math.ceil((THREE_DAYS_MS - msIntoCycle) / (24 * 60 * 60 * 1000)));
+            return { cycleIndex, daysRemaining };
+        }
+
+        function getRotatedProducts(list, cycleIndex) {
+            if (!Array.isArray(list) || list.length <= 1) return list || [];
+            const offset = cycleIndex % list.length;
+            return [...list.slice(offset), ...list.slice(0, offset)];
+        }
+
+        function renderBestSellersCurtain(baseList, cycleIndex) {
+            const track = document.getElementById('bestsellers-track');
+            const badge = document.getElementById('rotation-cycle-badge');
+            if (!track) return;
+
+            const { daysRemaining } = getThreeDayCycleInfo();
+            if (badge) {
+                badge.textContent = `Ciclo #${cycleIndex + 1} · Cambia en ${daysRemaining}d`;
+            }
+
+            const bestSellers = baseList.slice(0, Math.min(4, baseList.length));
+            const loopedItems = [...bestSellers, ...bestSellers];
+
+            track.innerHTML = loopedItems.map(product => `
+                <article onclick="openProductModal('${product.id}')" class="w-72 shrink-0 bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center gap-3.5">
+                    <img src="${product.image}" alt="${product.name}"
+                         onerror="this.src='https://placehold.co/300x225/F1F5F9/0F172A?text=${encodeURIComponent(product.name)}'"
+                         class="w-20 h-20 rounded-xl object-cover shrink-0 bg-slate-100">
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 block truncate">
+                            ${product.category}
+                        </span>
+                        <h4 class="font-display font-bold text-slate-900 text-xs sm:text-sm line-clamp-2 mt-0.5 leading-snug">
+                            ${product.name}
+                        </h4>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-display font-extrabold text-sm text-slate-900">
+                                ${formatCOP(product.price)}
+                            </span>
+                            <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">
+                                Top
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            await loadAnalyzedCatalog();
+            const permanentBestSellers = [...products];
+            const { cycleIndex } = getThreeDayCycleInfo();
+            products = getRotatedProducts(products, cycleIndex);
             renderCatalog();
+            renderBestSellersCurtain(permanentBestSellers, cycleIndex);
             updateCartUI();
         });
     </script>

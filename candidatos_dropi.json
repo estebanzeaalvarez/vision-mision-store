@@ -1,0 +1,47 @@
+﻿[
+  {
+    "nombre": "Organizador de nevera retráctil ajustable",
+    "categoria": "Hogar y Organización",
+    "costo_proveedor": 16000,
+    "precio_venta": 54900,
+    "envio": 14000,
+    "pauta_estimada": 14000,
+    "notas_proveedor": "Ligero, bajo costo de flete, alta rotación en cocina"
+  },
+  {
+    "nombre": "Báscula digital portátil para equipaje hasta 50 kg",
+    "categoria": "Viajes y Hogar",
+    "costo_proveedor": 19000,
+    "precio_venta": 59900,
+    "envio": 14000,
+    "pauta_estimada": 15000,
+    "notas_proveedor": "Compacta, baja probabilidad de daño en transporte"
+  },
+  {
+    "nombre": "Lámpara LED recargable con sensor de movimiento para clóset",
+    "categoria": "Hogar y Organización",
+    "costo_proveedor": 21000,
+    "precio_venta": 64900,
+    "envio": 14000,
+    "pauta_estimada": 15000,
+    "notas_proveedor": "Fácil instalación adhesiva, buen ticket para contraentrega"
+  },
+  {
+    "nombre": "Dispensador automático de jabón líquido sin contacto",
+    "categoria": "Hogar y Baño",
+    "costo_proveedor": 28000,
+    "precio_venta": 74900,
+    "envio": 14000,
+    "pauta_estimada": 16000,
+    "notas_proveedor": "Verificar sellado de tapa para evitar fugas en envío"
+  },
+  {
+    "nombre": "Set de bolsas compresoras al vacío para ropa (6 unidades)",
+    "categoria": "Hogar y Organización",
+    "costo_proveedor": 23000,
+    "precio_venta": 69900,
+    "envio": 14000,
+    "pauta_estimada": 15000,
+    "notas_proveedor": "Ideal para ahorrar espacio en clóset y maletas"
+  }
+]

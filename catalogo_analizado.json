@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "nombre": "Lámpara LED recargable con sensor de movimiento para clóset",
+    "categoria": "Hogar y Organización",
+    "precio_venta_cop": 64900,
+    "costo_proveedor_cop": 21000,
+    "envio_cop": 14000,
+    "pauta_estimada_cop": 15000,
+    "utilidad_neta_cop": 14900,
+    "margen_pct": 23.0,
+    "veredicto": "APROBADO",
+    "notas_proveedor": "Fácil instalación adhesiva, buen ticket para contraentrega",
+    "analisis_markdown": "**Veredicto:** APROBADO. El producto tiene un buen equilibrio entre precio y utilidad, y el sensor de movimiento es un diferencial que puede atraer a clientes interesados en la innovación y la eficiencia.\n\n**Riesgos de devolución o contraentrega en Colombia:**\n\n* Riesgo de devolución: El producto tiene una función tecnológica que puede generar curiosidad y dudas en los clientes, lo que puede llevar a una mayor tasa de devoluciones.\n* Riesgo de contraentrega: La instalación adhesiva puede ser un desafío para algunos clientes, lo que puede generar problemas en la entrega y la instalación del producto.\n\n**Título persuasivo:** \"Ilumina tu clóset con la última tecnología: Lámpara LED recargable con sensor de movimiento\"\n\n**Viñetas de beneficio:**\n\n1. **Eficacia energética**: La lámpara LED es una excelente opción para ahorrar energía y reducir el impacto ambiental en tu hogar.\n2. **Convenience**: La función de sensor de movimiento te permite encender y apagar la lámpara sin tener que tocarla, lo que es ideal para aquellos que quieren mantener la habitación cómoda y tranquila.\n3. **Innovación**: La tecnología recargable y el sensor de movimiento te permiten disfrutar de una lámpara segura y eficiente que se adapta a tus necesidades."
+  },
+  {
+    "id": 2,
+    "nombre": "Dispensador automático de jabón líquido sin contacto",
+    "categoria": "Hogar y Baño",
+    "precio_venta_cop": 74900,
+    "costo_proveedor_cop": 28000,
+    "envio_cop": 14000,
+    "pauta_estimada_cop": 16000,
+    "utilidad_neta_cop": 16900,
+    "margen_pct": 22.6,
+    "veredicto": "APROBADO",
+    "notas_proveedor": "Verificar sellado de tapa para evitar fugas en envío",
+    "analisis_markdown": "**Veredicto:** APROBADO\n\nPor qué: El producto tiene un buen margen de ganancia (22.6%), lo que sugiere que es rentable venderlo. Además, el envío estimado no es demasiado alto, lo que significa que se puede ofrecer una entrega razonable a los clientes.\n\n**Riesgos de devolución o contraentrega en Colombia:**\n\n* Riesgo de devolución: El producto es un dispensador automático, lo que puede ser un objeto frágil y fácil de dañar durante el envío. Es importante incluir una descripción detallada del producto en la página de producto y tener un proceso claro para manejar devoluciones.\n* Riesgo de contraentrega: La pauta/CPA estimada es relativamente alta, lo que puede ser un desafío para atraer y retener a los clientes. Es importante analizar las estrategias de publicidad y marketing para mejorar la tasa de conversiones y reducir la pauta.\n\n**Título persuasivo:** ¡Haz que la rutina diaria sea más fácil con nuestro dispensador automático de jabón líquido sin contacto!\n\n**Viñetas de beneficio:**\n\n1. **Convenience**: ¡No más problemas con el jabón líquido! Nuestro dispensador automático hace que sea fácil y rápido obtener el jabón que necesitas, sin necesidad de tocar la tapa.\n2. **Higiene**: El dispensador sin contacto te permite obtener el jabón sin tener que tocar la tapa, lo que reduce la posibilidad de contagio y mejora la higiene en tu hogar.\n3. **Economía de espacio**: Nuestro dispensador automático es compacto y no ocupa mucho espacio en tu baño, lo que te permite disfrutar de un hogar más organizado y agradable."
+  },
+  {
+    "id": 3,
+    "nombre": "Set de bolsas compresoras al vacío para ropa (6 unidades)",
+    "categoria": "Hogar y Organización",
+    "precio_venta_cop": 69900,
+    "costo_proveedor_cop": 23000,
+    "envio_cop": 14000,
+    "pauta_estimada_cop": 15000,
+    "utilidad_neta_cop": 17900,
+    "margen_pct": 25.6,
+    "veredicto": "APROBADO",
+    "notas_proveedor": "Ideal para ahorrar espacio en clóset y maletas",
+    "analisis_markdown": "**Veredicto:** APROBADO. El producto presenta un buen equilibrio entre precio y utilidad neta, lo que indica una buena oportunidad de ganancia para la tienda.\n\n**Riesgos de devolución o contraentrega:** La principal preocupación es la posibilidad de que los clientes no estén satisfechos con el producto y deseen devolver o pedir un reembolso. Sin embargo, la descripción del producto como \"ideal para ahorrar espacio en clóset y maletas\" sugiere que es un producto con una función clara y útil, lo que podría reducir el riesgo de devolución.\n\n**Título persuasivo:** Ahorra Espacio, Ahorra Tiempo: Descubre el Set de Bolsas Compresoras al Vacío para Ropa!\n\n**Viñetas de beneficio:**\n\n1. **Ahorra Espacio en tu Hogar**: Con este set de bolsas compresoras al vacío, podrás ahorrar espacio en tu clóset y maletas, lo que te permitirá disfrutar de un hogar más organizado y tranquilo.\n2. **Ahorra Tiempo**: No más tiempo perdido en busca de artículos perdidos o en dificultades para encontrar lo que necesitas. Con este set, podrás organizar todo de manera eficiente y rápida.\n3. **Sigue la Tendencia**: Las bolsas compresoras al vacío están de moda y son una herramienta indispensable para cualquier persona que desee mantener su hogar organizado y moderno."
+  }
+]

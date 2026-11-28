@@ -1,0 +1,29 @@
+[
+  {
+    "nombre": "Lámpara LED recargable con sensor de movimiento para clóset",
+    "categoria": "Hogar y Organización",
+    "precio_venta": 64900,
+    "costo_proveedor": 21000,
+    "envio": 14000,
+    "pauta_estimada": 15000,
+    "notas_proveedor": "Fácil instalación adhesiva, buen ticket para contraentrega"
+  },
+  {
+    "nombre": "Dispensador automático de jabón líquido sin contacto",
+    "categoria": "Hogar y Baño",
+    "precio_venta": 74900,
+    "costo_proveedor": 28000,
+    "envio": 14000,
+    "pauta_estimada": 16000,
+    "notas_proveedor": "Verificar sellado de tapa para evitar fugas en envío"
+  },
+  {
+    "nombre": "Set de bolsas compresoras al vacío para ropa (6 unidades)",
+    "categoria": "Hogar y Organización",
+    "precio_venta": 69900,
+    "costo_proveedor": 23000,
+    "envio": 14000,
+    "pauta_estimada": 15000,
+    "notas_proveedor": "Ideal para ahorrar espacio en clóset y maletas"
+  }
+]
