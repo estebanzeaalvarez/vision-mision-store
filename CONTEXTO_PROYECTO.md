@@ -1,18 +1,16 @@
 # CONTEXTO DEL PROYECTO: VISIÓN MISIÓN STORE
 
-- **Fecha de generación:** 2026-11-28 00:20:52
+- **Fecha de generación:** 2026-11-28 00:22:56
 - **Ruta local:** `C:\Users\elzer\OneDrive\Escritorio\vision-mision-store`
 - **Propósito:** Tienda de dropshipping automatizada en Colombia enfocada en hogar y organización bajo modelo **contraentrega**, con filtrado de candidatos mediante `agente_dropi.py` (Ollama/Llama3), rotación automática del catálogo cada 3 días y cortina continua de **Best Sellers** en `index.html`.
 
 ## Estado de Git
 
 - **Rama y sincronización:** `## main...origin/main
- M README.md
-?? CONTEXTO_PROYECTO.md
-?? GUIA_OPERACION.txt
-?? generar_contexto.py`
+ M README.md`
 - **Últimos commits:**
 ```text
+6fab988 docs: agregar readme de portafolio, guia operativa y generador de contexto
 055301c feat: agregar agente dropi, rotacion 3 dias, cortina best sellers y catalogo real
 5b4a12b Update README with live GitHub Pages URL
 eb6f8ce Initial commit: Visión Misión storefront and README
@@ -34,12 +32,12 @@ eb6f8ce Initial commit: Visión Misión storefront and README
 - `agente_dropi.py` (13520 bytes)
 - `candidatos_dropi.json` (1528 bytes)
 - `catalogo_analizado.json` (5561 bytes)
-- `CONTEXTO_PROYECTO.md` (1909 bytes)
+- `CONTEXTO_PROYECTO.md` (1988 bytes)
 - `generar_contexto.py` (3566 bytes)
 - `GUIA_OPERACION.txt` (1355 bytes)
 - `index.html` (57222 bytes)
 - `productos_dropi.json` (959 bytes)
-- `README.md` (2662 bytes)
+- `README.md` (4086 bytes)
 - `reporte_dropi.txt` (5527 bytes)
 
 ## Comandos Operativos Rápidos
