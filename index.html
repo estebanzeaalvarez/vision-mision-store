@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visión Misión | Hogar & Organización Inteligente en Colombia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0F172A',
+                            accent: '#10B981', // Esmeralda moderno (confianza / contraentrega)
+                            accentHover: '#059669',
+                            sand: '#F8FAFC',
+                            card: '#FFFFFF',
+                            subtle: '#F1F5F9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-sand text-slate-900 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Barra Superior de Anuncio -->
+    <div class="bg-brand-dark text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+        <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            ¡Envío Contraentrega a toda Colombia! Pagas solo cuando recibes tu caja en casa 🇨🇴
+        </span>
+    </div>
+
+    <!-- Navegación Principal -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-lg border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Logo Visión Misión -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-brand-dark text-white flex items-center justify-center font-display font-extrabold text-lg tracking-tighter group-hover:bg-emerald-600 transition-colors duration-300 shadow-sm">
+                    VM
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">
+                        Visión Misión
+                    </span>
+                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mt-0.5">
+                        Hogar & Orden
+                    </span>
+                </div>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#catalogo" class="hover:text-slate-950 transition-colors">Catálogo Estrella</a>
+                <a href="#beneficios" class="hover:text-slate-950 transition-colors">¿Por qué elegirnos?</a>
+                <button onclick="openTrackingModal()" class="hover:text-slate-950 transition-colors flex items-center gap-1.5">
+                    <i data-lucide="package-search" class="w-4 h-4 text-emerald-600"></i>
+                    Rastrear Pedido
+                </button>
+            </nav>
+
+            <!-- Acciones Derecha -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openTrackingModal()" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Rastrear Pedido">
+                    <i data-lucide="package-search" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Botón Carrito -->
+                <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm active:scale-95">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Mi Pedido</span>
+                    <span id="cart-badge" class="bg-emerald-500 text-slate-950 font-bold text-xs px-2 py-0.5 rounded-full">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Editorial / Bento -->
+    <section class="pt-8 pb-14 sm:pt-12 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Bloque Principal Izquierdo -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-50 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-6">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
+                        Colección 2026 • Soluciones Inteligentes
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-slate-900 tracking-tight leading-[1.12] mb-6">
+                        Transforma tus espacios con <span class="text-emerald-600">soluciones prácticas</span> y orden real.
+                    </h1>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mb-8">
+                        Seleccionamos artículos innovadores de hogar y organización que te ahorran tiempo todos los días. Pide en 30 segundos y <strong>paga en efectivo al recibir en tu puerta</strong>.
+                    </p>
+                </div>
+
+                <div class="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                    <a href="#catalogo" class="inline-flex items-center justify-center gap-2 bg-brand-dark hover:bg-emerald-600 text-white font-semibold px-7 py-4 rounded-2xl transition-all duration-300 shadow-md hover:shadow-lg text-sm sm:text-base">
+                        Explorar Catálogo
+                        <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                    </a>
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-xs">
+                            <p class="font-bold text-slate-900">Compra 100% Segura</p>
+                            <p class="text-slate-500">Sin tarjetas ni pagos anticipados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Grid Derecho (Visual + Destacado) -->
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+                <!-- Tarjeta Visual Producto Destacado -->
+                <div class="bg-slate-900 rounded-3xl p-7 text-white relative overflow-hidden flex flex-col justify-between min-h-[260px] group">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" 
+                         alt="Organización moderna del hogar" 
+                         onerror="this.src='https://placehold.co/800x500/0F172A/10B981?text=Vision+Mision+Hogar'"
+                         class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                    
+                    <div class="relative z-10 flex justify-between items-start">
+                        <span class="bg-white/15 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/20">
+                            Más Vendido
+                        </span>
+                        <span class="bg-emerald-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">
+                            ENVÍO GRATIS
+                        </span>
+                    </div>
+
+                    <div class="relative z-10 mt-12">
+                        <p class="text-emerald-400 text-xs font-bold uppercase tracking-wider mb-1">Despacho Inmediato</p>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl leading-snug">
+                            Diseñados para optimizar cada rincón de tu casa.
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Mini Tarjeta Estadística / Confianza -->
+                <div class="bg-emerald-600 rounded-3xl p-7 text-white flex items-center justify-between gap-4 shadow-sm">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-300 mb-1.5">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl">+2,400</p>
+                        <p class="text-emerald-100 text-xs sm:text-sm font-medium mt-0.5">
+                            Hogares organizados en toda Colombia
+                        </p>
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+                        <i data-lucide="truck" class="w-7 h-7 text-white"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección de Beneficios Rápidos (Bento Strip) -->
+    <section id="beneficios" class="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Beneficio 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="banknote" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-slate-900 text-base">Pago Contraentrega</h3>
+                    <p class="text-slate-500 text-sm mt-1 leading-relaxed">
+                        Pide hoy sin riesgos. Entregas el dinero al mensajero únicamente cuando tienes el paquete en tus manos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Beneficio 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-slate-900 text-base">Cobertura Nacional</h3>
+                    <p class="text-slate-500 text-sm mt-1 leading-relaxed">
+                        Despachos rápidos de 2 a 5 días hábiles a ciudades principales y municipios de todo el país.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Beneficio 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-slate-900 text-base">Garantía Visión Misión</h3>
+                    <p class="text-slate-500 text-sm mt-1 leading-relaxed">
+                        Todos nuestros productos cuentan con 30 días de garantía por defectos de fábrica y soporte directo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo Estrella -->
+    <section id="catalogo" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">Selección Curada</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-1">
+                    Productos Estrella del Mes
+                </h2>
+            </div>
+            <p class="text-slate-500 text-sm max-w-md">
+                Artículos de alta rotación listos para despacho inmediato desde nuestras bodegas aliadas.
+            </p>
+        </div>
+
+        <!-- Grid de 4 Productos -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Los productos se renderizan dinámicamente con JS para facilitar futura integración con API/Dropi -->
+        </div>
+    </section>
+
+    <!-- Banner de Garantía y Ecosistema -->
+    <section class="pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bg-brand-dark rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-emerald-400 text-xs font-semibold mb-4">
+                    Atención Personalizada
+                </span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight mb-3">
+                    ¿Tienes dudas antes de pedir tu caja?
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Nuestro equipo confirma cada orden por WhatsApp antes de despachar para asegurar que tu dirección y ciudad estén perfectas.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                <a href="#catalogo" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-4 rounded-2xl text-center transition-colors text-sm">
+                    Hacer mi Pedido Ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Elegante -->
+    <footer class="bg-white border-t border-slate-200 pt-14 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-100">
+            <!-- Columna Marca -->
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <div class="w-9 h-9 rounded-xl bg-brand-dark text-white flex items-center justify-center font-display font-extrabold text-base">
+                        VM
+                    </div>
+                    <span class="font-display font-bold text-xl text-slate-900">Visión Misión</span>
+                </div>
+                <p class="text-slate-500 text-sm max-w-sm leading-relaxed mb-5">
+                    Transformamos hogares colombianos con soluciones prácticas de organización y diseño funcional. Compra fácil, rápida y con pago contraentrega.
+                </p>
+                <div class="flex items-center gap-3 text-slate-500">
+                    <a href="mailto:hola@visionmision.co" class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-emerald-600 transition-colors bg-slate-100 px-3.5 py-2 rounded-xl">
+                        <i data-lucide="mail" class="w-4 h-4 text-emerald-600"></i>
+                        hola@visionmision.co
+                    </a>
+                </div>
+            </div>
+
+            <!-- Enlaces Rápidos -->
+            <div>
+                <h4 class="font-display font-bold text-slate-900 text-sm uppercase tracking-wider mb-4">Tienda</h4>
+                <ul class="space-y-2.5 text-sm text-slate-500">
+                    <li><a href="#catalogo" class="hover:text-slate-900 transition-colors">Catálogo Hogar</a></li>
+                    <li><a href="#beneficios" class="hover:text-slate-900 transition-colors">Pago Contraentrega</a></li>
+                    <li><button onclick="openTrackingModal()" class="hover:text-slate-900 transition-colors">Rastrear mi Guía</button></li>
+                </ul>
+            </div>
+
+            <!-- Políticas y Soporte -->
+            <div>
+                <h4 class="font-display font-bold text-slate-900 text-sm uppercase tracking-wider mb-4">Información</h4>
+                <ul class="space-y-2.5 text-sm text-slate-500">
+                    <li><button onclick="showToast('Envíos de 2 a 5 días hábiles a toda Colombia vía Servientrega, Interrapidísimo o Coordinadora.')" class="hover:text-slate-900 transition-colors text-left">Políticas de Envío</button></li>
+                    <li><button onclick="showToast('Cuentas con 30 días calendario de garantía por defectos de funcionamiento.')" class="hover:text-slate-900 transition-colors text-left">Garantías y Devoluciones</button></li>
+                    <li class="flex items-center gap-2 text-slate-700 font-medium pt-1">
+                        <i data-lucide="phone" class="w-4 h-4 text-emerald-600"></i>
+                        +57 302 394 2595
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <p>© 2026 Visión Misión Colombia. Todos los derechos reservados.</p>
+            <p>Operación Logística & E-commerce Inteligente</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- DRAWER LATERAL: CARRITO Y CHECKOUT CONTRAENTREGA -->
+    <!-- ========================================== -->
+    <div id="cart-overlay" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden transition-opacity" onclick="toggleCart(false)"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header del Drawer -->
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-600"></i>
+                <h3 class="font-display font-bold text-lg text-slate-900">Tu Pedido Contraentrega</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Contenido Scrolleable -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <!-- Lista de Productos en Carrito -->
+            <div id="cart-items-container" class="space-y-3">
+                <!-- Items dinámicos -->
+            </div>
+
+            <!-- Formulario estilo Releasit / COD (Contraentrega) -->
+            <div id="cod-form-section" class="hidden pt-4 border-t border-slate-200">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 mb-5 flex items-center gap-3">
+                    <i data-lucide="truck" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                    <p class="text-xs text-emerald-900 font-medium">
+                        <strong>¡Envío Gratis incluido!</strong> Completa tus datos para despachar tu caja hoy mismo.
+                    </p>
+                </div>
+
+                <form id="cod-checkout-form" onsubmit="submitOrder(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nombre y Apellido *</label>
+                        <input type="text" id="cust-name" required placeholder="Ej: Camilo Restrepo" 
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Celular *</label>
+                        <input type="tel" id="cust-phone" required placeholder="Ej: 300 123 4567" 
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Departamento *</label>
+                            <select id="cust-dept" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="">Seleccionar...</option>
+                                <option value="Antioquia">Antioquia</option>
+                                <option value="Bogotá D.C.">Bogotá D.C.</option>
+                                <option value="Valle del Cauca">Valle del Cauca</option>
+                                <option value="Cundinamarca">Cundinamarca</option>
+                                <option value="Atlántico">Atlántico</option>
+                                <option value="Santander">Santander</option>
+                                <option value="Otro">Otro Departamento</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ciudad / Municipio *</label>
+                            <input type="text" id="cust-city" required placeholder="Ej: Medellín" 
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Dirección exacta y Barrio *</label>
+                        <input type="text" id="cust-address" required placeholder="Ej: Cra 43A # 10-20, Apto 301, El Poblado" 
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+
+                    <!-- Resumen de Pago -->
+                    <div class="bg-slate-50 rounded-2xl p-4 space-y-2 border border-slate-200/80 mt-4">
+                        <div class="flex justify-between text-xs text-slate-500">
+                            <span>Subtotal productos</span>
+                            <span id="cart-subtotal">$0</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-emerald-600 font-semibold">
+                            <span>Envío Nacional</span>
+                            <span>GRATIS</span>
+                        </div>
+                        <div class="flex justify-between text-base font-display font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                            <span>Total a pagar al recibir:</span>
+                            <span id="cart-total">$0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold py-4 rounded-2xl shadow-lg shadow-emerald-600/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        Confirmar Pedido Contraentrega
+                    </button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- MODAL: VISTA RÁPIDA DE PRODUCTO -->
+    <!-- ========================================== -->
+    <div id="product-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+            <div id="modal-content" class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Contenido inyectado por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: RASTREO DE ENVÍO -->
+    <!-- ========================================== -->
+    <div id="tracking-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <i data-lucide="package-search" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Rastrear mi Caja</h3>
+                </div>
+                <button onclick="closeTrackingModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-slate-500 text-sm mb-4">
+                Ingresa tu número de guía o el teléfono con el que realizaste tu pedido para consultar el estado de entrega.
+            </p>
+            <div class="space-y-3">
+                <input type="text" id="tracking-input" placeholder="Ej: VM-84920 o 3001234567" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button onclick="simulateTracking()" class="w-full bg-brand-dark hover:bg-slate-800 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+                    Consultar Estado
+                </button>
+            </div>
+            <div id="tracking-result" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700"></div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 max-w-md w-[90%] sm:w-auto">
+        <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-message">Mensaje</span>
+    </div>
+
+    <!-- Lógica de la Tienda (Estructurada para futura conexión API / Dropi Webhook) -->
+    <script>
+        // Catálogo Base de Productos Estrella (Hogar & Organización)
+        const products = [
+            {
+                id: 'VM-001',
+                name: 'Dispensador Giratorio de Granos 6 en 1',
+                category: 'Cocina Inteligente',
+                price: 89900,
+                oldPrice: 129900,
+                badge: '-30% HOY',
+                image: 'https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=700&q=80',
+                description: 'Mantén arroz, lentejas y cereales frescos y organizados con un solo clic. Ahorra hasta un 60% de espacio en tu alacena.',
+                features: ['Capacidad total 6 Kg', 'Sello hermético antihumedad', 'Incluye taza medidora']
+            },
+            {
+                id: 'VM-002',
+                name: 'Set x3 Organizadores Apilables Plegables',
+                category: 'Clóset & Espacios',
+                price: 114900,
+                oldPrice: 159000,
+                badge: 'TOP VENTAS',
+                image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80',
+                description: 'Cajas rígidas con apertura frontal magnética y ruedas ocultas. Armado en 10 segundos sin herramientas.',
+                features: ['Apertura frontal y superior', 'Ruedas 360° integradas', 'Material PP de alta resistencia']
+            },
+            {
+                id: 'VM-003',
+                name: 'Luz LED Inteligente con Sensor de Movimiento',
+                category: 'Iluminación Hogar',
+                price: 64900,
+                oldPrice: 89900,
+                badge: 'ENVÍO GRATIS',
+                image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80',
+                description: 'Barra LED recargable por USB con instalación magnética. Se enciende automáticamente al abrir clósets, gabinetes o escaleras.',
+                features: ['Batería recargable USB-C', '3 tonos de luz regulables', 'Instalación sin perforar paredes']
+            },
+            {
+                id: 'VM-004',
+                name: 'Mini Procesador Eléctrico Inalámbrico',
+                category: 'Cocina Práctica',
+                price: 59900,
+                oldPrice: 85000,
+                badge: 'ÚLTIMAS UNIDADES',
+                image: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80',
+                description: 'Pica ajo, cebolla, verduras y frutos secos en 5 segundos con solo presionar un botón. Fácil de lavar y portátil.',
+                features: ['Cuchillas en acero inoxidable', 'Carga USB de larga duración', 'Vaso libre de BPA']
+            }
+        ];
+
+        // Estado del carrito
+        let cart = [];
+
+        // Formateador de moneda colombiana (COP)
+        const formatCOP = (value) => {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                maximumFractionDigits: 0
+            }).format(value);
+        };
+
+        // Renderizar catálogo en pantalla
+        function renderCatalog() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <article class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- Imagen -->
+                        <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" onclick="openProductModal('${product.id}')">
+                            <img src="${product.image}" alt="${product.name}" 
+                                 onerror="this.src='https://placehold.co/600x450/F1F5F9/0F172A?text=${encodeURIComponent(product.name)}'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-dark text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                                ${product.badge}
+                            </span>
+                            <button aria-label="Vista rápida" class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-slate-900 p-2 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Info -->
+                        <div class="p-5">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600">
+                                ${product.category}
+                            </span>
+                            <h3 onclick="openProductModal('${product.id}')" class="font-display font-bold text-slate-900 text-base sm:text-lg mt-1 leading-snug cursor-pointer hover:text-emerald-600 transition-colors">
+                                ${product.name}
+                            </h3>
+                            <p class="text-slate-500 text-xs mt-2 line-clamp-2 leading-relaxed">
+                                ${product.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Precio y Botón -->
+                    <div class="px-5 pb-5 pt-2">
+                        <div class="flex items-baseline gap-2 mb-3.5">
+                            <span class="font-display font-extrabold text-xl text-slate-900">
+                                ${formatCOP(product.price)}
+                            </span>
+                            <span class="text-xs text-slate-400 line-through">
+                                ${formatCOP(product.oldPrice)}
+                            </span>
+                        </div>
+
+                        <button onclick="addToCart('${product.id}', true)" class="w-full bg-slate-900 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 active:scale-95">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            Pedir Contraentrega
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Agregar al carrito
+        function addToCart(productId, openDrawer = false) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            if (openDrawer) {
+                toggleCart(true);
+            } else {
+                showToast(`Agregado: ${product.name}`);
+            }
+        }
+
+        // Cambiar cantidad en carrito
+        function updateQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Actualizar UI del carrito
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const formSection = document.getElementById('cod-form-section');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="package-open" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-display font-bold text-slate-900">Tu caja está vacía</p>
+                        <p class="text-xs text-slate-500 mt-1 mb-5">Elige un producto de nuestro catálogo para pedirlo contraentrega.</p>
+                        <button onclick="toggleCart(false)" class="bg-slate-900 text-white text-xs font-semibold px-5 py-2.5 rounded-xl">
+                            Ver Productos
+                        </button>
+                    </div>
+                `;
+                formSection.classList.add('hidden');
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3.5 bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-white">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-xs text-slate-900 truncate">${item.name}</h4>
+                            <p class="font-display font-extrabold text-sm text-emerald-600 mt-0.5">${formatCOP(item.price)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-100">-</button>
+                                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-100">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                formSection.classList.remove('hidden');
+                subtotalEl.textContent = formatCOP(totalPrice);
+                totalEl.textContent = formatCOP(totalPrice);
+            }
+            lucide.createIcons();
+        }
+
+        // Abrir / Cerrar Drawer del Carrito
+        function toggleCart(show) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (show) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Procesar Pedido Contraentrega (Listo para conectar a Webhook/Dropi)
+        function submitOrder(e) {
+            e.preventDefault();
+            const orderData = {
+                store: 'Visión Misión',
+                orderId: 'VM-' + Math.floor(10000 + Math.random() * 90000),
+                customer: {
+                    name: document.getElementById('cust-name').value,
+                    phone: document.getElementById('cust-phone').value,
+                    department: document.getElementById('cust-dept').value,
+                    city: document.getElementById('cust-city').value,
+                    address: document.getElementById('cust-address').value,
+                },
+                items: cart,
+                paymentMethod: 'COD_CONTRAENTREGA',
+                createdAt: new Date().toISOString()
+            };
+
+            console.log('Orden generada lista para ecosistema Dropi:', orderData);
+
+            // Mostrar confirmación visual
+            const container = document.getElementById('cart-items-container');
+            const formSection = document.getElementById('cod-form-section');
+            formSection.classList.add('hidden');
+            
+            container.innerHTML = `
+                <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-6 text-center space-y-3">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-md">
+                        <i data-lucide="check" class="w-8 h-8"></i>
+                    </div>
+                    <span class="inline-block bg-white text-emerald-800 text-xs font-bold px-3 py-1 rounded-full border border-emerald-200">
+                        Orden #${orderData.orderId}
+                    </span>
+                    <h4 class="font-display font-extrabold text-xl text-slate-900">
+                        ¡Gracias, ${orderData.customer.name}!
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Tu pedido contraentrega hacia <strong>${orderData.customer.city}</strong> ha sido registrado. En breve te escribiremos a tu WhatsApp <strong>${orderData.customer.phone}</strong> para confirmar el despacho de tu caja.
+                    </p>
+                    <button onclick="resetAfterOrder()" class="mt-2 w-full bg-brand-dark text-white font-semibold py-3 rounded-xl text-xs">
+                        Seguir Explorando
+                    </button>
+                </div>
+            `;
+            cart = [];
+            document.getElementById('cart-badge').textContent = '0';
+            lucide.createIcons();
+        }
+
+        function resetAfterOrder() {
+            document.getElementById('cod-checkout-form').reset();
+            updateCartUI();
+            toggleCart(false);
+        }
+
+        // Vista Rápida de Producto
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="bg-slate-100 relative min-h-[260px]">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                    <span class="absolute top-4 left-4 bg-brand-dark text-white text-xs font-bold px-3 py-1 rounded-full">
+                        ${product.badge}
+                    </span>
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">${product.category}</span>
+                            <button onclick="closeProductModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">${product.name}</h3>
+                        <p class="text-slate-600 text-sm mt-3 leading-relaxed">${product.description}</p>
+                        
+                        <ul class="mt-4 space-y-2">
+                            ${product.features.map(f => `
+                                <li class="flex items-center gap-2 text-xs font-medium text-slate-700">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                    ${f}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <div class="flex items-baseline gap-2.5 mb-4">
+                            <span class="font-display font-extrabold text-2xl text-slate-900">${formatCOP(product.price)}</span>
+                            <span class="text-sm text-slate-400 line-through">${formatCOP(product.oldPrice)}</span>
+                        </div>
+                        <button onclick="closeProductModal(); addToCart('${product.id}', true)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-2xl text-sm transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            Pedir Ahora y Pagar en Casa
+                        </button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Modal Rastreo
+        function openTrackingModal() {
+            const modal = document.getElementById('tracking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTrackingModal() {
+            const modal = document.getElementById('tracking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('tracking-result').classList.add('hidden');
+        }
+
+        function simulateTracking() {
+            const input = document.getElementById('tracking-input').value.trim();
+            const resultBox = document.getElementById('tracking-result');
+            if (!input) {
+                showToast('Por favor escribe un número de guía o celular.');
+                return;
+            }
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = `
+                <div class="flex items-center gap-2 text-emerald-700 font-bold mb-1">
+                    <i data-lucide="package-check" class="w-4 h-4"></i>
+                    Consulta recibida (${input})
+                </div>
+                <p class="text-slate-600">
+                    Cuando vincules tu tienda con Dropi, aquí tus clientes verán en tiempo real el estado de su guía de transporte.
+                </p>
+            `;
+            lucide.createIcons();
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        // Inicializar al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
